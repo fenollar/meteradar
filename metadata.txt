@@ -1,0 +1,25 @@
+[general]
+name=Meteradar
+qgisMinimumVersion=3.22
+description=Visualización del radar meteorológico europeo (EUMETNET OPERA) con simbología de lluvia. / Weather radar viewer (EUMETNET OPERA) with rainfall styling.
+version=0.1
+author=Alejandro Fenollar Rueda
+email=alejandrofenollar98@gmail.com
+
+about=Descarga el último mosaico europeo de radar meteorológico de EUMETNET OPERA y lo carga en QGIS como ráster con valores físicos y simbología tipo radar. Productos: intensidad de lluvia (mm/h), acumulado de la última hora (mm) y reflectividad (dBZ). Datos abiertos con licencia CC BY 4.0; atribución: EUMETNET OPERA. Plugin no oficial, sin relación con EUMETNET. Sin dependencias externas (usa GDAL y numpy incluidos en QGIS).
+    Downloads the latest EUMETNET OPERA European weather radar composite and loads it into QGIS as a raster with physical values and radar-style symbology. Products: rain rate (mm/h), 1-hour accumulation (mm) and reflectivity (dBZ). Open data under CC BY 4.0, attribution: EUMETNET OPERA. Unofficial plugin, not affiliated with EUMETNET. No external dependencies.
+
+tracker=https://github.com/fenollar/meteradar/issues
+repository=https://github.com/fenollar/meteradar
+homepage=https://github.com/fenollar/meteradar
+
+hasProcessingProvider=no
+changelog=0.1 - Primera versión: descarga del último mosaico OPERA (RATE, ACRR, DBZH) y simbología de lluvia.
+
+tags=radar, weather, meteorology, rain, precipitation, OPERA, EUMETNET, Europe, raster
+
+category=Web
+icon=icon.png
+experimental=True
+deprecated=False
+server=False
