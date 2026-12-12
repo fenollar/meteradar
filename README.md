@@ -1,5 +1,7 @@
 # Meteradar (plugin de QGIS)
 
+https://doi.org/10.5281/zenodo.25123295
+
 Carga en QGIS el último mosaico europeo de radar meteorológico de **EUMETNET OPERA**, con valores físicos y simbología tipo radar.
 
 *Loads the latest EUMETNET OPERA European weather radar composite into QGIS with physical values and radar-style symbology.*
