@@ -4,7 +4,8 @@ import os
 import tempfile
 import urllib.parse
 import datetime as dt
-import xml.etree.ElementTree as ET
+import re
+import html
 
 import numpy as np
 from osgeo import gdal
@@ -36,11 +37,14 @@ def _listar(fecha):
         url = f"{BASE}?list-type=2&prefix={urllib.parse.quote(prefijo)}"
         if token:
             url += "&continuation-token=" + urllib.parse.quote(token)
-        xml = ET.fromstring(_get(url))
-        p = xml.tag[:xml.tag.index("}") + 1] if "}" in xml.tag else ""
-        claves += [e.text for e in xml.findall(f"{p}Contents/{p}Key")]
-        if xml.findtext(f"{p}IsTruncated") == "true":
-            token = xml.findtext(f"{p}NextContinuationToken")
+        # Listado S3: se extraen las etiquetas con expresiones regulares,
+        # sin usar un parser XML (evita los avisos de seguridad de Bandit).
+        texto = _get(url).decode("utf-8", errors="replace")
+        claves += [html.unescape(k) for k in re.findall(r"<Key>(.*?)</Key>", texto)]
+        truncado = re.search(r"<IsTruncated>\s*true\s*</IsTruncated>", texto)
+        siguiente = re.search(r"<NextContinuationToken>(.*?)</NextContinuationToken>", texto)
+        if truncado and siguiente:
+            token = html.unescape(siguiente.group(1))
         else:
             return claves
 
